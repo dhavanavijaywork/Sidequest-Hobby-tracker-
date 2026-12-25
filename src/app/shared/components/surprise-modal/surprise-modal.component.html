@@ -1,0 +1,70 @@
+<div class="modal-backdrop" (click)="close.emit()" role="dialog" aria-modal="true" aria-labelledby="surprise-heading">
+  <div class="modal-panel surprise-panel" (click)="$event.stopPropagation()">
+    <button type="button" class="close-btn" (click)="close.emit()" aria-label="Close modal">
+      <app-icon name="x" [size]="18" />
+    </button>
+
+    @if (quest(); as q) {
+      <div class="surprise-eyebrow">
+        <app-icon name="sparkles" [size]="15" />
+        <span>Your Random SideQuest</span>
+      </div>
+
+      @if (categoryMeta(); as cat) {
+        <div class="surprise-category-badge" [style.background-color]="cat.softBg" [style.color]="cat.accentColor">
+          <app-icon [name]="cat.icon" [size]="16" />
+          <span>{{ q.category }}</span>
+        </div>
+      }
+
+      <h2 id="surprise-heading" class="surprise-title">{{ q.title }}</h2>
+      <p class="surprise-description">{{ q.description }}</p>
+
+      <div class="surprise-meta">
+        <span class="meta-chip">
+          <app-icon name="clock" [size]="15" />
+          <span>{{ q.duration | duration }}</span>
+        </span>
+        <span [class]="'badge badge-' + q.difficulty.toLowerCase()">
+          {{ q.difficulty }}
+        </span>
+      </div>
+
+      <div class="surprise-actions">
+        <button
+          type="button"
+          class="btn"
+          [class.btn-secondary]="q.isSaved"
+          [class.btn-primary]="!q.isSaved"
+          (click)="saveClicked.emit(q.id)"
+        >
+          <app-icon [name]="q.isSaved ? 'bookmark-filled' : 'bookmark'" [size]="16" [filled]="q.isSaved" />
+          <span>{{ q.isSaved ? 'Saved' : 'Save Quest' }}</span>
+        </button>
+
+        <button type="button" class="btn btn-accent" (click)="viewDetails.emit(q.id)">
+          <span>View Details</span>
+          <app-icon name="arrow-right" [size]="16" />
+        </button>
+      </div>
+
+      <button type="button" class="btn btn-ghost btn-sm reroll-btn" (click)="reroll.emit()">
+        <app-icon name="shuffle" [size]="14" />
+        <span>Spin another suggestion</span>
+      </button>
+    } @else {
+      <div class="all-done-icon">
+        <app-icon name="award" [size]="30" />
+      </div>
+      <h2 id="surprise-heading" class="surprise-title">You've conquered every quest!</h2>
+      <p class="surprise-description">
+        There are no uncompleted quests left to surprise you with right now. Head over to My Creations to invent a fresh adventure!
+      </p>
+      <div class="surprise-actions single">
+        <button type="button" class="btn btn-primary" (click)="close.emit()">
+          Awesome!
+        </button>
+      </div>
+    }
+  </div>
+</div>

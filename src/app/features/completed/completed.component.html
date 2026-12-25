@@ -1,0 +1,76 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h2>Completed Quests</h2>
+      <p class="page-subtitle">
+        A timeline of every little adventure you've brought to life.
+      </p>
+    </div>
+    @if (completedQuests().length > 0) {
+      <div class="summary-pills">
+        <span class="summary-chip success">
+          <app-icon name="check-circle" [size]="15" />
+          <span>
+            {{ completedQuests().length }}
+            {{ completedQuests().length === 1 ? 'quest completed' : 'quests completed' }}
+          </span>
+        </span>
+        <span class="summary-chip neutral">
+          <app-icon name="clock" [size]="15" />
+          <span>{{ totalTimeMinutes() | duration }} invested</span>
+        </span>
+      </div>
+    }
+  </div>
+
+  @if (completedQuests().length === 0) {
+    <app-empty-state
+      icon="award"
+      title="Every adventure starts with one step. Your first completed quest is waiting!"
+      description="Pick a quick, easy activity from Discover and check it off to see your story unfold here."
+      actionLabel="Find your first quest"
+      (action)="goToDiscover()"
+    />
+  } @else {
+    <div class="completed-grid">
+      @for (quest of completedQuests(); track quest.id) {
+        <article class="completed-card card">
+          <div class="completed-top">
+            <span
+              class="cat-chip"
+              [style.background-color]="getCategoryMeta(quest.category).softBg"
+              [style.color]="getCategoryMeta(quest.category).accentColor"
+            >
+              <app-icon [name]="getCategoryMeta(quest.category).icon" [size]="14" />
+              <span>{{ quest.category }}</span>
+            </span>
+            <span class="done-badge">
+              <app-icon name="check-circle" [size]="14" />
+              <span>Completed</span>
+            </span>
+          </div>
+
+          <a [routerLink]="['/quests', quest.id]" class="completed-body">
+            <h3>{{ quest.title }}</h3>
+            <p>{{ quest.description }}</p>
+          </a>
+
+          <div class="completed-footer">
+            <span class="footer-meta">
+              <app-icon name="calendar" [size]="14" />
+              <span>{{ quest.completedAt | date: 'mediumDate' }}</span>
+            </span>
+            <span class="footer-meta">
+              <app-icon name="clock" [size]="14" />
+              <span>{{ quest.duration | duration }}</span>
+            </span>
+            <a [routerLink]="['/quests', quest.id]" class="details-link">
+              <span>View</span>
+              <app-icon name="arrow-right" [size]="14" />
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,23 @@
+<div class="modal-backdrop" (click)="onCancel()" role="dialog" aria-modal="true">
+  <div class="modal-panel confirm-panel" (click)="$event.stopPropagation()">
+    <div class="confirm-icon" [class.danger]="variant() === 'danger'">
+      <app-icon [name]="variant() === 'danger' ? 'alert-circle' : 'info'" [size]="24" />
+    </div>
+    <h3 class="confirm-title">{{ title() }}</h3>
+    <p class="confirm-message">{{ message() }}</p>
+    <div class="confirm-actions">
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">
+        {{ cancelLabel() }}
+      </button>
+      <button
+        type="button"
+        class="btn"
+        [class.btn-danger]="variant() === 'danger'"
+        [class.btn-primary]="variant() !== 'danger'"
+        (click)="onConfirm()"
+      >
+        {{ confirmLabel() }}
+      </button>
+    </div>
+  </div>
+</div>

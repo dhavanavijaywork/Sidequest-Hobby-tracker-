@@ -1,0 +1,95 @@
+<article
+  class="quest-card card"
+  [appHighlight]="'#FFFFFF'"
+  [class.is-completed]="quest().status === 'completed'"
+>
+  <div class="card-top">
+    <span
+      class="category-pill"
+      [style.background-color]="categoryMeta().softBg"
+      [style.color]="categoryMeta().accentColor"
+    >
+      <app-icon [name]="categoryMeta().icon" [size]="14" />
+      <span>{{ quest().category }}</span>
+    </span>
+
+    <div class="top-right">
+      @if (quest().type === 'custom') {
+        <span class="badge badge-custom">Custom</span>
+      }
+      @if (!showStatusActions()) {
+        <button
+          type="button"
+          class="save-btn"
+          [class.saved]="quest().isSaved"
+          (click)="onToggleSave($event)"
+          [attr.aria-label]="quest().isSaved ? 'Remove from My Quests' : 'Save to My Quests'"
+          [attr.title]="quest().isSaved ? 'Saved — click to remove' : 'Save quest'"
+        >
+          <app-icon
+            [name]="quest().isSaved ? 'bookmark-filled' : 'bookmark'"
+            [size]="17"
+            [filled]="quest().isSaved"
+          />
+        </button>
+      }
+    </div>
+  </div>
+
+  <a [routerLink]="['/quests', quest().id]" class="card-body-link">
+    <h3 class="quest-title">{{ quest().title }}</h3>
+    <p class="quest-description">{{ quest().description }}</p>
+  </a>
+
+  <div class="meta-row">
+    <span class="meta-item">
+      <app-icon name="clock" [size]="14" />
+      <span>{{ quest().duration | duration }}</span>
+    </span>
+    <span [class]="difficultyClass()">{{ quest().difficulty }}</span>
+    @if (showStatusActions() || quest().status !== 'not_started') {
+      <span [class]="statusClass()">
+        @if (quest().status === 'completed') {
+          <app-icon name="check" [size]="12" />
+        }
+        {{ statusLabel() }}
+      </span>
+    }
+  </div>
+
+  <div class="card-footer">
+    @if (showStatusActions()) {
+      <div class="action-row">
+        @if (quest().status === 'not_started') {
+          <button type="button" class="btn btn-primary btn-sm" (click)="onStart()">
+            <app-icon name="play" [size]="13" />
+            <span>Start</span>
+          </button>
+        }
+        @if (quest().status !== 'completed') {
+          <button type="button" class="btn btn-success btn-sm" (click)="onComplete()">
+            <app-icon name="check" [size]="14" />
+            <span>Complete</span>
+          </button>
+        }
+        <a [routerLink]="['/quests', quest().id]" class="btn btn-secondary btn-sm">
+          <span>Details</span>
+        </a>
+        <button
+          type="button"
+          class="btn btn-ghost btn-sm remove-btn"
+          (click)="onRemove()"
+          aria-label="Remove from saved collection"
+          title="Remove from saved"
+        >
+          <app-icon name="trash" [size]="15" />
+        </button>
+      </div>
+    } @else {
+      <a [routerLink]="['/quests', quest().id]" class="details-link">
+        <span>View details</span>
+        <app-icon name="arrow-right" [size]="15" />
+      </a>
+    }
+  </div>
+</article>

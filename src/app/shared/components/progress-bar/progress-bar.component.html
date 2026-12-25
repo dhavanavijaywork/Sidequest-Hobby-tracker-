@@ -1,0 +1,20 @@
+<div class="progress-wrapper">
+  <div
+    class="progress-track"
+    [style.height.px]="height()"
+    role="progressbar"
+    [attr.aria-valuenow]="clampedValue()"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    [attr.aria-label]="ariaLabel()"
+  >
+    <div
+      class="progress-fill"
+      [style.width.%]="clampedValue()"
+      [style.background-color]="color()"
+    ></div>
+  </div>
+  @if (showLabel()) {
+    <span class="progress-label">{{ clampedValue() }}%</span>
+  }
+</div>

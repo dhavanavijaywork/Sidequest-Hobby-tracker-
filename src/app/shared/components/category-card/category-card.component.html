@@ -1,0 +1,20 @@
+<button
+  type="button"
+  class="category-card"
+  [class.active]="active()"
+  [appHighlight]="category().softBg"
+  [style.--cat-accent]="category().accentColor"
+  [style.--cat-soft]="category().softBg"
+  (click)="onSelect()"
+  [attr.aria-pressed]="active()"
+>
+  <div class="cat-icon-wrap">
+    <app-icon [name]="category().icon" [size]="20" />
+  </div>
+  <div class="cat-info">
+    <span class="cat-name">{{ category().name }}</span>
+    <span class="cat-count">
+      {{ count() }} {{ count() === 1 ? 'quest' : 'quests' }}
+    </span>
+  </div>
+</button>

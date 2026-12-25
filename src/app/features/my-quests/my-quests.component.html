@@ -1,0 +1,82 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h2>Your Quest Collection</h2>
+      <p class="page-subtitle">
+        Save activities that spark your curiosity and check them off at your own pace.
+      </p>
+    </div>
+    <div class="saved-stat-chip">
+      <app-icon name="bookmark-filled" [size]="15" [filled]="true" />
+      <span>
+        {{ savedQuests().length }}
+        {{ savedQuests().length === 1 ? 'quest saved' : 'quests saved' }}
+      </span>
+    </div>
+  </div>
+
+  @if (savedQuests().length === 0) {
+    <app-empty-state
+      icon="bookmark"
+      title="Your adventure list is waiting to be filled."
+      description="Explore curated activities across eight categories and save the ones that catch your eye."
+      actionLabel="Explore Discover"
+      (action)="goToDiscover()"
+    />
+  } @else {
+    <div class="toolbar card">
+      <div class="pill-group" role="tablist" aria-label="Filter saved quests by status">
+        @for (tab of tabs; track tab.value) {
+          <button
+            type="button"
+            class="pill"
+            role="tab"
+            [class.active]="statusFilter() === tab.value"
+            [attr.aria-selected]="statusFilter() === tab.value"
+            (click)="setStatusFilter(tab.value)"
+          >
+            <span>{{ tab.label }}</span>
+            <span class="pill-count">{{ counts()[tab.value] }}</span>
+          </button>
+        }
+      </div>
+
+      <div class="sort-control">
+        <label for="saved-sort" class="sort-label">Sort by</label>
+        <select
+          id="saved-sort"
+          class="form-select sort-select"
+          [value]="sortBy()"
+          (change)="onSortChange($event)"
+        >
+          <option value="recent">Recently Added</option>
+          <option value="duration">Shortest Duration</option>
+          <option value="difficulty">Difficulty</option>
+        </select>
+      </div>
+    </div>
+
+    @if (visibleQuests().length > 0) {
+      <div class="quests-grid">
+        @for (quest of visibleQuests(); track quest.id) {
+          <app-quest-card
+            [quest]="quest"
+            [showStatusActions]="true"
+            (startClicked)="onStartQuest($event)"
+            (completeClicked)="onCompleteQuest($event)"
+            (removeClicked)="onRemoveQuest($event)"
+          />
+        }
+      </div>
+    } @else {
+      <app-empty-state
+        icon="filter"
+        title="No saved quests in this status yet"
+        description="Switch to another filter tab to see the rest of your collection."
+        actionLabel="Show all saved"
+        actionIcon="refresh-cw"
+        (action)="setStatusFilter('all')"
+      />
+    }
+  }
+</div>

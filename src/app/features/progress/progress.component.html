@@ -1,0 +1,172 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h2>Your Progress</h2>
+      <p class="page-subtitle">
+        Every stat here is calculated live from your saved and completed quests.
+      </p>
+    </div>
+  </div>
+
+  <!-- Dynamic Motivational Banner -->
+  <section class="motivation-banner card">
+    <div class="motivation-badge">
+      <app-icon name="sparkles" [size]="22" />
+    </div>
+    <div class="motivation-copy">
+      <h3>{{ stats().motivationalMessage }}</h3>
+      <p>{{ stats().motivationalSubtext }}</p>
+    </div>
+    <button type="button" class="btn btn-primary" (click)="goToDiscover()">
+      <span>Discover Quests</span>
+      <app-icon name="arrow-right" [size]="15" />
+    </button>
+  </section>
+
+  <!-- Stat Cards -->
+  <section class="stats-grid">
+    <article class="stat-card card">
+      <div class="stat-icon violet">
+        <app-icon name="bookmark" [size]="20" />
+      </div>
+      <div class="stat-body">
+        <span class="stat-label">Total Quests Saved</span>
+        <span class="stat-value">{{ stats().totalSaved }}</span>
+      </div>
+    </article>
+
+    <article class="stat-card card">
+      <div class="stat-icon green">
+        <app-icon name="check-circle" [size]="20" />
+      </div>
+      <div class="stat-body">
+        <span class="stat-label">Quests Completed</span>
+        <span class="stat-value">{{ stats().totalCompleted }}</span>
+      </div>
+    </article>
+
+    <article class="stat-card card">
+      <div class="stat-icon orange">
+        <app-icon name="flame" [size]="20" />
+      </div>
+      <div class="stat-body">
+        <span class="stat-label">Quests In Progress</span>
+        <span class="stat-value">{{ stats().totalInProgress }}</span>
+      </div>
+    </article>
+
+    <article class="stat-card card">
+      <div class="stat-icon blue">
+        <app-icon name="clock" [size]="20" />
+      </div>
+      <div class="stat-body">
+        <span class="stat-label">Total Time Spent</span>
+        <span class="stat-value time-value">{{ stats().totalTimeMinutes | duration: 'short' }}</span>
+        <span class="stat-sub">{{ stats().totalTimeMinutes | duration }}</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- Completion Progress -->
+  <section class="card completion-card">
+    <div class="completion-header">
+      <div>
+        <h3>Completion Progress</h3>
+        <p class="section-caption">
+          @if (stats().totalSaved > 0) {
+            {{ stats().totalCompleted }} completed out of {{ stats().totalSaved }} saved
+            {{ stats().totalSaved === 1 ? 'quest' : 'quests' }}
+          } @else {
+            Save a quest from Discover to start tracking your completion rate.
+          }
+        </p>
+      </div>
+      <span class="ratio-pill">{{ stats().completionRatio }}%</span>
+    </div>
+
+    <app-progress-bar
+      [value]="stats().completionRatio"
+      [height]="14"
+      color="var(--success)"
+      ariaLabel="Completed quests out of saved quests"
+    />
+  </section>
+
+  <!-- Two-column Insights -->
+  <div class="insights-grid">
+    <!-- Category Breakdown -->
+    <section class="card panel-card">
+      <div class="panel-header">
+        <h3>Category Breakdown</h3>
+        <span class="panel-meta">Completed / Total</span>
+      </div>
+
+      <div class="category-bars">
+        @for (item of stats().categoryBreakdown; track item.category) {
+          <div class="bar-row">
+            <div class="bar-label-row">
+              <span class="bar-cat-name">
+                <span
+                  class="mini-icon"
+                  [style.background-color]="item.softBg"
+                  [style.color]="item.accentColor"
+                >
+                  <app-icon [name]="item.icon" [size]="13" />
+                </span>
+                <span>{{ item.category }}</span>
+              </span>
+              <span class="bar-count">{{ item.completedCount }} / {{ item.totalCount }}</span>
+            </div>
+            <app-progress-bar
+              [value]="item.percentage"
+              [height]="8"
+              [color]="item.accentColor"
+              [ariaLabel]="item.category + ' completion progress'"
+            />
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Recent Activity -->
+    <section class="card panel-card">
+      <div class="panel-header">
+        <h3>Recent Activity</h3>
+        @if (stats().recentCompleted.length > 0) {
+          <a routerLink="/completed" class="view-all-link">View all</a>
+        }
+      </div>
+
+      @if (stats().recentCompleted.length > 0) {
+        <ul class="activity-list">
+          @for (quest of stats().recentCompleted; track quest.id) {
+            <li class="activity-item">
+              <span
+                class="activity-icon"
+                [style.background-color]="getCategoryMeta(quest.category).softBg"
+                [style.color]="getCategoryMeta(quest.category).accentColor"
+              >
+                <app-icon [name]="getCategoryMeta(quest.category).icon" [size]="16" />
+              </span>
+              <div class="activity-content">
+                <a [routerLink]="['/quests', quest.id]" class="activity-title">
+                  {{ quest.title }}
+                </a>
+                <span class="activity-meta">
+                  {{ quest.category }} · {{ quest.duration | duration }}
+                </span>
+              </div>
+              <span class="activity-date">{{ quest.completedAt | date: 'MMM d' }}</span>
+            </li>
+          }
+        </ul>
+      } @else {
+        <app-empty-state
+          icon="compass"
+          title="No completed quests yet"
+          description="Your recent completions and adventure dates will show up right here once you finish your first quest."
+        />
+      }
+    </section>
+  </div>
+</div>

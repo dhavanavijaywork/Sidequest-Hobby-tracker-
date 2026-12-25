@@ -1,0 +1,247 @@
+/* Welcome Banner */
+.welcome-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 34px 38px;
+  margin-bottom: 32px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FBF9F5 65%, #F4F0FC 100%);
+  border-color: var(--border-subtle);
+  overflow: hidden;
+}
+
+.banner-content {
+  max-width: 540px;
+}
+
+.banner-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-secondary-soft);
+  color: var(--accent-secondary-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.banner-heading {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.banner-subtext {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin: 12px 0 24px;
+  line-height: 1.55;
+}
+
+.banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.banner-art {
+  width: 260px;
+  flex-shrink: 0;
+}
+
+.banner-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Daily Quest */
+.daily-card {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  transition: box-shadow 200ms ease, transform 200ms var(--ease-out);
+}
+
+.daily-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.daily-accent-bar {
+  width: 6px;
+  flex-shrink: 0;
+  background: var(--accent-primary);
+}
+
+.daily-body {
+  padding: 24px 28px;
+  flex: 1;
+}
+
+.daily-meta-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.today-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-secondary-soft);
+  color: var(--accent-secondary-dark);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.daily-cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.daily-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.daily-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.daily-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  max-width: 720px;
+  margin-bottom: 20px;
+}
+
+.daily-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Categories */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Filters */
+.quests-header {
+  align-items: flex-end;
+}
+
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-select {
+  width: auto;
+  min-width: 150px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  background-color: var(--bg-surface);
+}
+
+/* Surprise Callout */
+.surprise-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px;
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+.callout-copy {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 560px;
+}
+
+.callout-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  background: var(--accent-secondary-soft);
+  color: var(--accent-secondary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.callout-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.callout-text {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+@media (max-width: 1120px) {
+  .categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .banner-art {
+    width: 210px;
+  }
+}
+
+@media (max-width: 780px) {
+  .welcome-banner {
+    padding: 26px 22px;
+  }
+
+  .banner-heading {
+    font-size: 1.65rem;
+  }
+
+  .banner-art {
+    display: none;
+  }
+
+  .daily-body {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 520px) {
+  .categories-grid {
+    grid-template-columns: 1fr;
+  }
+}

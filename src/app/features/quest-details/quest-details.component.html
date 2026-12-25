@@ -1,0 +1,185 @@
+<div class="page-container details-container">
+  <a routerLink="/discover" class="back-link">
+    <app-icon name="arrow-left" [size]="16" />
+    <span>Back to Discover</span>
+  </a>
+
+  @if (quest(); as q) {
+    @if (justCompleted()) {
+      <div class="celebrate-banner" role="status">
+        <div class="celebrate-icon">
+          <app-icon name="award" [size]="24" />
+        </div>
+        <div>
+          <h3>Quest completed — nicely done!</h3>
+          <p>
+            You turned {{ q.duration | duration }} of free time into a real little adventure. Your progress dashboard is now updated.
+          </p>
+        </div>
+      </div>
+    }
+
+    <article class="details-hero card">
+      @if (categoryMeta(); as cat) {
+        <div class="hero-accent" [style.background-color]="cat.accentColor"></div>
+      }
+
+      <div class="hero-inner">
+        <div class="badges-row">
+          @if (categoryMeta(); as cat) {
+            <span
+              class="detail-cat-chip"
+              [style.background-color]="cat.softBg"
+              [style.color]="cat.accentColor"
+            >
+              <app-icon [name]="cat.icon" [size]="15" />
+              <span>{{ q.category }}</span>
+            </span>
+          }
+
+          <span [class]="'badge badge-' + q.difficulty.toLowerCase()">
+            {{ q.difficulty }}
+          </span>
+
+          <span
+            class="badge"
+            [class.badge-status-not-started]="q.status === 'not_started'"
+            [class.badge-status-in-progress]="q.status === 'in_progress'"
+            [class.badge-status-completed]="q.status === 'completed'"
+          >
+            @if (q.status === 'completed') {
+              <app-icon name="check" [size]="12" />
+            }
+            <span>{{ statusLabel() }}</span>
+          </span>
+
+          @if (q.type === 'custom') {
+            <span class="badge badge-custom">Custom Quest</span>
+          }
+        </div>
+
+        <h2 class="details-title">{{ q.title }}</h2>
+        <p class="details-desc">{{ q.description }}</p>
+
+        <div class="meta-grid">
+          <div class="meta-box">
+            <span class="meta-label">Estimated Time</span>
+            <span class="meta-value">
+              <app-icon name="clock" [size]="16" />
+              <span>{{ q.duration | duration }}</span>
+            </span>
+          </div>
+
+          <div class="meta-box">
+            <span class="meta-label">Difficulty</span>
+            <span class="meta-value">
+              <app-icon name="flame" [size]="16" />
+              <span>{{ q.difficulty }}</span>
+            </span>
+          </div>
+
+          <div class="meta-box">
+            <span class="meta-label">
+              @if (q.completedAt) {
+                Completed On
+              } @else {
+                Quest Type
+              }
+            </span>
+            <span class="meta-value">
+              <app-icon [name]="q.completedAt ? 'calendar' : 'sparkles'" [size]="16" />
+              @if (q.completedAt) {
+                <span>{{ q.completedAt | date: 'mediumDate' }}</span>
+              } @else {
+                <span>{{ q.type === 'custom' ? 'Created by you' : 'Curated pick' }}</span>
+              }
+            </span>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button
+            type="button"
+            class="btn"
+            [class.btn-secondary]="q.isSaved"
+            [class.btn-primary]="!q.isSaved"
+            (click)="onToggleSave()"
+          >
+            <app-icon
+              [name]="q.isSaved ? 'bookmark-filled' : 'bookmark'"
+              [size]="16"
+              [filled]="q.isSaved"
+            />
+            <span>{{ q.isSaved ? 'Saved Quest' : 'Save Quest' }}</span>
+          </button>
+
+          @if (q.status !== 'completed') {
+            <button
+              type="button"
+              class="btn btn-secondary"
+              [disabled]="q.status === 'in_progress'"
+              (click)="onStartQuest()"
+            >
+              <app-icon name="play" [size]="15" />
+              <span>{{ q.status === 'in_progress' ? 'In Progress' : 'Start Quest' }}</span>
+            </button>
+
+            <button type="button" class="btn btn-success" (click)="onCompleteQuest()">
+              <app-icon name="check-circle" [size]="16" />
+              <span>Mark as Completed</span>
+            </button>
+          } @else {
+            <span class="completed-pill">
+              <app-icon name="check-circle" [size]="16" />
+              <span>Completed on {{ q.completedAt | date: 'MMM d, y' }}</span>
+            </span>
+          }
+        </div>
+      </div>
+    </article>
+
+    <div class="content-columns">
+      <section class="info-card card">
+        <div class="card-heading">
+          <app-icon name="box" [size]="18" />
+          <h3>Required Materials</h3>
+        </div>
+        @if (q.materials.length > 0) {
+          <ul class="materials-list">
+            @for (item of q.materials; track $index) {
+              <li>
+                <span class="bullet-dot"></span>
+                <span>{{ item }}</span>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="no-materials">No special materials needed—just bring yourself and your curiosity!</p>
+        }
+      </section>
+
+      <section class="info-card card">
+        <div class="card-heading">
+          <app-icon name="list" [size]="18" />
+          <h3>Step-by-Step Instructions</h3>
+        </div>
+        <ol class="steps-list">
+          @for (step of q.instructions; track $index) {
+            <li class="step-item">
+              <span class="step-number">{{ $index + 1 }}</span>
+              <span class="step-text">{{ step }}</span>
+            </li>
+          }
+        </ol>
+      </section>
+    </div>
+  } @else {
+    <app-empty-state
+      icon="alert-circle"
+      title="We couldn't find that quest"
+      description="This adventure ID doesn't match any quest in your library. It may have been deleted or the link may be mistyped."
+      actionLabel="Back to Discover"
+      (action)="goToDiscover()"
+    />
+  }
+</div>

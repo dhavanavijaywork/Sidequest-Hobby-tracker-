@@ -1,0 +1,48 @@
+<header class="topbar">
+  <div class="topbar-left">
+    <button
+      type="button"
+      class="menu-btn"
+      (click)="menuToggle.emit()"
+      aria-label="Open navigation menu"
+    >
+      <app-icon name="menu" [size]="21" />
+    </button>
+    <div class="title-block">
+      <h1 class="page-title">{{ pageTitle() }}</h1>
+      <span class="greeting">{{ greeting }}</span>
+    </div>
+  </div>
+
+  <div class="topbar-right">
+    <form class="search-form" (submit)="onSearchSubmit($event)" role="search">
+      <span class="search-icon">
+        <app-icon name="search" [size]="16" />
+      </span>
+      <input
+        #searchInput
+        type="search"
+        class="search-input"
+        placeholder="Search quests or hobbies..."
+        [value]="searchQuery()"
+        (input)="onSearchInput($event)"
+        aria-label="Search quests"
+      />
+      @if (searchQuery()) {
+        <button
+          type="button"
+          class="clear-search-btn"
+          (click)="clearSearch(searchInput)"
+          aria-label="Clear search"
+        >
+          <app-icon name="x" [size]="14" />
+        </button>
+      }
+    </form>
+
+    <div class="bell-chip" aria-hidden="true" title="You're all caught up">
+      <app-icon name="bell" [size]="18" />
+      <span class="bell-dot"></span>
+    </div>
+  </div>
+</header>

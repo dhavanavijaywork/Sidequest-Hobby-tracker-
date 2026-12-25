@@ -1,0 +1,261 @@
+<div class="page-container">
+  <!-- SECTION A: WELCOME BANNER -->
+  <section class="welcome-banner card">
+    <div class="banner-content">
+      <span class="banner-eyebrow">
+        <app-icon name="sun" [size]="14" />
+        <span>Your daily dose of curiosity</span>
+      </span>
+      <h2 class="banner-heading">Make today a little more interesting.</h2>
+      <p class="banner-subtext">
+        Discover small adventures, try something new, and make your free time count.
+      </p>
+      <div class="banner-actions">
+        <button type="button" class="btn btn-accent btn-lg" (click)="openSurpriseMe()">
+          <app-icon name="shuffle" [size]="17" />
+          <span>Surprise Me!</span>
+        </button>
+        <button
+          type="button"
+          class="btn btn-secondary btn-lg"
+          (click)="questsSection.scrollIntoView({ behavior: 'smooth', block: 'start' })"
+        >
+          <span>Browse Quests</span>
+          <app-icon name="arrow-right" [size]="16" />
+        </button>
+      </div>
+    </div>
+
+    <div class="banner-art" aria-hidden="true">
+      <svg viewBox="0 0 260 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="150" cy="95" r="76" fill="#F1ECFC" />
+        <circle cx="212" cy="52" r="24" fill="#FEF3E8" />
+        <circle cx="72" cy="144" r="18" fill="#E9F6F2" />
+        <rect x="86" y="48" width="118" height="92" rx="18" fill="#FFFFFF" stroke="#E5E0D5" stroke-width="1.5" />
+        <rect x="104" y="68" width="38" height="10" rx="5" fill="#F1ECFC" />
+        <rect x="104" y="88" width="82" height="10" rx="5" fill="#252525" opacity="0.82" />
+        <rect x="104" y="106" width="60" height="8" rx="4" fill="#D5D0C5" />
+        <circle cx="184" cy="118" r="16" fill="#7957D5" />
+        <path d="M178 118l4 4 8-8" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M62 60l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8z" fill="#F4A261" />
+        <path d="M224 134l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z" fill="#43A78A" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- SECTION B: DAILY QUEST -->
+  @if (dailyQuest(); as daily) {
+    <section class="section-block daily-section">
+      <div class="section-header">
+        <div>
+          <h3 class="section-title">Today's Pick</h3>
+          <p class="section-caption">Hand-selected for today — stays consistent all day long.</p>
+        </div>
+      </div>
+
+      <article class="daily-card card">
+        <div class="daily-accent-bar"></div>
+        <div class="daily-body">
+          <div class="daily-meta-top">
+            <span class="today-tag">
+              <app-icon name="star" [size]="13" [filled]="true" />
+              <span>Daily Quest</span>
+            </span>
+            @if (dailyCategoryMeta(); as cat) {
+              <span
+                class="daily-cat-chip"
+                [style.background-color]="cat.softBg"
+                [style.color]="cat.accentColor"
+              >
+                <app-icon [name]="cat.icon" [size]="14" />
+                <span>{{ daily.category }}</span>
+              </span>
+            }
+            <span [class]="'badge badge-' + daily.difficulty.toLowerCase()">
+              {{ daily.difficulty }}
+            </span>
+            <span class="daily-duration">
+              <app-icon name="clock" [size]="14" />
+              <span>{{ daily.duration | duration }}</span>
+            </span>
+          </div>
+
+          <h4 class="daily-title">{{ daily.title }}</h4>
+          <p class="daily-desc">{{ daily.description }}</p>
+
+          <div class="daily-actions">
+            @if (daily.status === 'completed') {
+              <button
+                type="button"
+                class="btn btn-success"
+                (click)="openDailyDetails(daily.id)"
+              >
+                <app-icon name="check-circle" [size]="16" />
+                <span>Completed — View Quest</span>
+              </button>
+            } @else {
+              <button type="button" class="btn btn-primary" (click)="onStartQuest(daily.id)">
+                <app-icon name="play" [size]="15" />
+                <span>{{ daily.status === 'in_progress' ? 'Continue Quest' : 'Start Quest' }}</span>
+              </button>
+            }
+
+            <button
+              type="button"
+              class="btn btn-secondary"
+              (click)="onToggleSave(daily.id)"
+            >
+              <app-icon
+                [name]="daily.isSaved ? 'bookmark-filled' : 'bookmark'"
+                [size]="16"
+                [filled]="daily.isSaved"
+              />
+              <span>{{ daily.isSaved ? 'Saved' : 'Save' }}</span>
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-ghost"
+              (click)="openDailyDetails(daily.id)"
+            >
+              <span>View Details</span>
+              <app-icon name="arrow-right" [size]="15" />
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+  }
+
+  <!-- SECTION C: EXPLORE CATEGORIES -->
+  <section class="section-block">
+    <div class="section-header">
+      <div>
+        <h3 class="section-title">Explore Categories</h3>
+        <p class="section-caption">Pick a mood to filter the collection below.</p>
+      </div>
+      @if (selectedCategory() !== 'all') {
+        <button type="button" class="btn btn-ghost btn-sm" (click)="selectedCategory.set('all')">
+          <app-icon name="x" [size]="14" />
+          <span>Clear category</span>
+        </button>
+      }
+    </div>
+
+    <div class="categories-grid">
+      @for (cat of categories; track cat.name) {
+        <app-category-card
+          [category]="cat"
+          [count]="categoryCounts()[cat.name]"
+          [active]="selectedCategory() === cat.name"
+          (selectCategory)="onCategorySelect($event)"
+        />
+      }
+    </div>
+  </section>
+
+  <!-- SECTION D: POPULAR QUESTS -->
+  <section class="section-block" #questsSection>
+    <div class="section-header quests-header">
+      <div>
+        <h3 class="section-title">
+          @if (selectedCategory() === 'all') {
+            Popular Quests
+          } @else {
+            {{ selectedCategory() }} Quests
+          }
+        </h3>
+        <p class="section-caption">
+          Showing {{ filteredQuests().length }}
+          {{ filteredQuests().length === 1 ? 'activity' : 'activities' }}
+          @if (searchQuery().trim()) {
+            matching “{{ searchQuery().trim() }}”
+          }
+        </p>
+      </div>
+
+      <div class="filter-controls">
+        <label class="sr-only" for="discover-difficulty">Filter by difficulty</label>
+        <select
+          id="discover-difficulty"
+          class="form-select filter-select"
+          [value]="selectedDifficulty()"
+          (change)="onDifficultyChange($event)"
+        >
+          <option value="all">All difficulties</option>
+          @for (diff of difficulties; track diff) {
+            <option [value]="diff">{{ diff }}</option>
+          }
+        </select>
+
+        <label class="sr-only" for="discover-duration">Filter by duration</label>
+        <select
+          id="discover-duration"
+          class="form-select filter-select"
+          [value]="selectedDuration()"
+          (change)="onDurationChange($event)"
+        >
+          @for (opt of durationOptions; track opt.value) {
+            <option [value]="opt.value">{{ opt.label }}</option>
+          }
+        </select>
+
+        @if (hasActiveFilters()) {
+          <button type="button" class="btn btn-secondary btn-sm" (click)="resetFilters()">
+            <app-icon name="refresh-cw" [size]="14" />
+            <span>Reset</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    @if (filteredQuests().length > 0) {
+      <div class="quests-grid">
+        @for (quest of filteredQuests(); track quest.id) {
+          <app-quest-card
+            [quest]="quest"
+            (saveToggled)="onToggleSave($event)"
+          />
+        }
+      </div>
+    } @else {
+      <app-empty-state
+        icon="search"
+        title="No quests match those filters"
+        description="Try widening your time limit, switching difficulty, or clearing your search term."
+        actionLabel="Reset filters"
+        actionIcon="refresh-cw"
+        (action)="resetFilters()"
+      />
+    }
+  </section>
+
+  <!-- SECTION E: SURPRISE ME CALLOUT -->
+  <section class="surprise-callout card">
+    <div class="callout-copy">
+      <div class="callout-icon">
+        <app-icon name="shuffle" [size]="22" />
+      </div>
+      <div>
+        <h3 class="callout-title">Can't decide what to do next?</h3>
+        <p class="callout-text">
+          Let SideQuest spin up an uncompleted mini-adventure picked at random just for you.
+        </p>
+      </div>
+    </div>
+    <button type="button" class="btn btn-accent btn-lg" (click)="openSurpriseMe()">
+      <app-icon name="sparkles" [size]="17" />
+      <span>Surprise Me!</span>
+    </button>
+  </section>
+</div>
+
+@if (surpriseOpen()) {
+  <app-surprise-modal
+    [quest]="surpriseQuest()"
+    (close)="closeSurprise()"
+    (reroll)="rerollSurprise()"
+    (saveClicked)="onToggleSave($event)"
+    (viewDetails)="onSurpriseViewDetails($event)"
+  />
+}

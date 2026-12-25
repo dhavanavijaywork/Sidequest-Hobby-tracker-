@@ -1,0 +1,62 @@
+@if (isOpen()) {
+  <div class="sidebar-overlay" (click)="closeMobile.emit()" aria-hidden="true"></div>
+}
+
+<aside class="sidebar" [class.open]="isOpen()" aria-label="Primary navigation">
+  <div class="sidebar-header">
+    <a routerLink="/discover" class="brand" (click)="onNavClick()">
+      <span class="brand-mark">
+        <app-icon name="compass" [size]="20" [strokeWidth]="2.2" />
+      </span>
+      <div class="brand-text">
+        <span class="brand-name">SideQuest</span>
+        <span class="brand-tagline">Little adventures</span>
+      </div>
+    </a>
+    <button
+      type="button"
+      class="mobile-close-btn"
+      (click)="closeMobile.emit()"
+      aria-label="Close navigation menu"
+    >
+      <app-icon name="x" [size]="20" />
+    </button>
+  </div>
+
+  <nav class="nav-list">
+    <span class="nav-section-label">Menu</span>
+    @for (item of navItems; track item.route) {
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        class="nav-item"
+        (click)="onNavClick()"
+      >
+        <app-icon [name]="item.icon" [size]="19" />
+        <span class="nav-label">{{ item.label }}</span>
+        @if (item.badgeKey && getBadgeCount(item.badgeKey) > 0) {
+          <span class="nav-badge">{{ getBadgeCount(item.badgeKey) }}</span>
+        }
+      </a>
+    }
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="motivation-card">
+      <div class="motivation-icon">
+        <app-icon name="sparkles" [size]="15" />
+      </div>
+      <p class="motivation-text">
+        “Turn your free time into little adventures.”
+      </p>
+    </div>
+
+    <div class="profile-row">
+      <div class="avatar" aria-hidden="true">MR</div>
+      <div class="profile-meta">
+        <span class="profile-name">Maya Rao</span>
+        <span class="profile-role">Weekend Explorer</span>
+      </div>
+    </div>
+  </div>
+</aside>

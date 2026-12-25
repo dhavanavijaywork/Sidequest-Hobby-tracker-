@@ -1,0 +1,12 @@
+<div class="app-shell">
+  <app-sidebar [isOpen]="mobileMenuOpen()" (closeMobile)="closeMobileMenu()" />
+
+  <div class="main-column">
+    <app-topbar [pageTitle]="pageTitle()" (menuToggle)="toggleMobileMenu()" />
+    <main class="main-content">
+      <router-outlet />
+    </main>
+  </div>
+</div>
+
+<app-toast-container />
